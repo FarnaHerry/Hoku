@@ -29,7 +29,7 @@ concurrency:
 
 env:
   HUXERUI_REPO: https://github.com/FarnaHerry/HuxerUI.git
-  HUXERUI_COMMIT: d5c66a42ba159823d50b63bf820be37e3c61b6bb
+  HUXERUI_COMMIT: c154e52c7ba322c0ebd97b0e45539a55d565df9c
 
 jobs:
   linux:
@@ -224,7 +224,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         if: inputs.package
         with:
           dotnet-version: 8.0.x

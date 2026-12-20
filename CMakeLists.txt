@@ -91,7 +91,7 @@ else ()
     huxerui_use_library(hoku
             TARGET HuxerUI::WebView
             URL "https://github.com/FarnaHerry/Lib-WebView.git"
-            COMMIT "2e443888af319fd761db0fed44a0b78c8f0f63ae"
+            COMMIT "3ec12dd6c998945050724c1f11e203758351ea60"
     )
 endif ()
 

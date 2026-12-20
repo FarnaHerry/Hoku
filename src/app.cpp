@@ -116,7 +116,7 @@ void FinishLiveTab(BrowserWorkspace& workspace, const std::shared_ptr<BrowserWin
   origin->drag_origin = nullptr;
   drag.current.source->tab_slide = std::nullopt;
   if (drag.floating) {
-    static_cast<void>(drag.current.window.SetTopmost(false));
+    static_cast<void>(drag.current.window.SetAlwaysOnTop(false));
     if (activate) {
       if (const auto area = drag.current.window.WorkArea(); area && !area->IsEmpty()) {
         const Point position = drag.current.window.Position().value_or(drag.floating->position);
@@ -289,7 +289,7 @@ void UpdateLiveTab(
   // Match the presented tab position and leave room for the native caption buttons.
   const float right_inset = std::max(0.0F, source.title_bar_width - (strip.x + strip.width));
   options.initial_size.width = std::max(options.initial_size.width, strip.x + left + tab.width + right_inset);
-  options.topmost = true;
+  options.always_on_top = true;
   drag.pending = std::make_shared<PendingTabWindow>(PendingTabWindow{
       options, hoku::TabSlide{drag.current.id, left, tab.width}, source.tab_slide.Get(), grab, screen,
   });
@@ -378,7 +378,7 @@ View BrowserApplicationWindow(
   }
   hoku::TabDragHandlers drag;
   const auto capabilities = window.Capabilities();
-  if (detach_tab && capabilities.geometry && capabilities.topmost) {
+  if (detach_tab && capabilities.geometry && application.WindowSupport().always_on_top) {
     const auto finish = [workspace, model](bool activate) {
       FinishLiveTab(*workspace, model, activate);
     };
